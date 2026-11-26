@@ -1,0 +1,84 @@
+// Personal number K = 10 (last two digits of roll number).
+// Box: starts at screen row 10, height 20 rows, width 48 pixels (3 words).
+// A key press paints black; key release clears the same rectangle.
+(LOOP)
+    @KBD
+    D=M
+    @DRAW
+    D;JGT
+
+// No key: clear the box.
+(ERASE)
+    @SCREEN
+    D=A
+    @320
+    D=D+A
+    @PTR
+    M=D
+    @20
+    D=A
+    @ROWS
+    M=D
+(ERASE_ROW)
+    @3
+    D=A
+    @WORDS
+    M=D
+(ERASE_WORD)
+    @PTR
+    A=M
+    M=0
+    @PTR
+    M=M+1
+    @WORDS
+    MD=M-1
+    @ERASE_WORD
+    D;JGT
+    @29
+    D=A
+    @PTR
+    M=D+M
+    @ROWS
+    MD=M-1
+    @ERASE_ROW
+    D;JGT
+    @LOOP
+    0;JMP
+
+// Key pressed: draw black rectangle.
+(DRAW)
+    @SCREEN
+    D=A
+    @320
+    D=D+A
+    @PTR
+    M=D
+    @20
+    D=A
+    @ROWS
+    M=D
+(DRAW_ROW)
+    @3
+    D=A
+    @WORDS
+    M=D
+(DRAW_WORD)
+    @PTR
+    A=M
+    M=-1
+    @PTR
+    M=M+1
+    @WORDS
+    MD=M-1
+    @DRAW_WORD
+    D;JGT
+    @29
+    D=A
+    @PTR
+    M=D+M
+    @ROWS
+    MD=M-1
+    @DRAW_ROW
+    D;JGT
+    @LOOP
+    0;JMP
