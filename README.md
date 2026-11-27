@@ -1,39 +1,58 @@
-# NAND2Tetris Capstone Project – Hack Computer Box Drawing (K10)
+# NAND to Tetris Capstone – Make the Computer Draw a Box
 
 ## 1. Project Overview
 
-This project is developed as part of the **NAND2Tetris Capstone Project**. It demonstrates the working of the Hack Computer architecture through Hack Assembly Language and hardware description files.
+This project is a NAND to Tetris Capstone implementation titled **"Make the Computer Draw a Box."**
 
-The main objective is to implement a box-drawing program that interacts with the Hack Computer's screen and keyboard. The project also includes an assembler implemented in Python, which translates Hack Assembly instructions into binary machine code.
+The objective is to implement a Hack computer system that executes an assembly language program to draw a rectangular box on the screen. The project combines computer architecture, hardware description language (HDL), Hack assembly programming, machine code generation, and assembler development.
 
-This project provides practical experience with computer architecture, assembly programming, memory management, CPU operations, and hardware-software interaction.
+The implementation uses a personalized number **K = 10**, which determines the starting screen row, box dimensions, and an additional assembler feature.
 
 ## 2. Project Objectives
 
-- Understand the internal working of the Hack Computer.
-- Implement a box-drawing program using Hack Assembly Language.
-- Understand the interaction between the CPU, memory, screen, and keyboard.
-- Learn how assembly instructions are translated into binary machine code.
-- Implement and understand the role of an assembler.
-- Explore HDL files representing computer hardware components.
-- Test assembly programs using test files.
-- Understand registers, memory addresses, loops, and jump instructions.
+- Understand the architecture and working of the Hack computer.
+- Implement custom Hack hardware components using HDL.
+- Understand CPU, memory, and computer integration.
+- Develop an assembly program to draw a box on the screen.
+- Generate Hack machine code from assembly instructions.
+- Implement a Python-based two-pass assembler.
+- Understand symbol tables, labels, variables, and address mapping.
+- Test assembler functionality and invalid instruction handling.
 
-## 3. Technologies and Tools Used
+## 3. Personalized Project Specifications
 
-| Technology / Tool | Purpose |
-|---|---|
-| Hack Assembly Language | Writing the box-drawing program |
-| Python | Implementing the assembler |
-| HDL | Describing hardware components |
-| NAND2Tetris Software Suite | Running and testing Hack programs |
-| CPU Emulator | Executing Hack machine code |
-| Hardware Simulator | Working with hardware description files |
-| GitHub | Project storage and version control |
+The project uses the personal number **K = 10**.
 
-## 4. Project Directory Structure
+| Parameter | Value |
+|---|---:|
+| Personal Number (K) | 10 |
+| Starting Screen Row | 10 |
+| Box Height | 20 rows |
+| Box Width | 48 pixels |
+| Screen Words | 3 words per row |
+| Additional Assembler Feature | K mod 3 = 1 |
 
-The project contains the following main files and folders:
+### Box Width Calculation
+
+Width = 16 × ((K mod 4) + 1)
+
+= 16 × ((10 mod 4) + 1)
+
+= 16 × (2 + 1)
+
+= **48 pixels**
+
+Therefore, the box width is 48 pixels, equivalent to 3 screen words per row.
+
+### Additional Assembler Feature
+
+K mod 3 = 10 mod 3 = 1
+
+The assembler reports the original source line number when an invalid instruction is encountered.
+
+## 4. Project Structure
+
+The repository is organized into two main directories: `capstone` and `tests`.
 
 ```text
 Nand2Tetris_K10_Project/
@@ -45,171 +64,148 @@ Nand2Tetris_K10_Project/
 │   ├── Computer.hdl
 │   ├── Memory.hdl
 │   ├── assembler.py
-│   ├── symbols.txt
-│   │
-│   └── tests/
-│       ├── Assembler_Smoke_Test.asm
-│       ├── Assembler_Smoke_Test.hack
-│       ├── Invalid_Instruction_Test.asm
-│       └── smoke_symbols.txt
+│   └── symbols.txt
+│
+├── tests/
+│   ├── Assembler_Smoke_Test.asm
+│   ├── Assembler_Smoke_Test.hack
+│   ├── Invalid_Instruction_Test.asm
+│   └── smoke_symbols.txt
 │
 └── README.md
 ```
 
-
-
 ## 5. Description of Project Files
 
-### A. Box.asm
+### capstone/
 
-This is the main Hack Assembly Language source file.
-
-It contains the instructions used to control the Hack Computer and perform the box-drawing operation.
-
-The program uses:
-- Keyboard input
-- Screen memory
-- Memory pointers
-- Registers
-- Loop counters
-- Conditional and unconditional jump instructions
-
-### B. Box.hack
-
-This file contains the binary machine-code representation of the assembly program.
-
-It is generated from the assembly source and can be loaded into the Hack CPU Emulator for execution.
-
-### C. CPU.hdl
-
-This file describes the CPU hardware component using Hardware Description Language.
-
-The CPU is responsible for executing instructions and performing arithmetic and logical operations.
-
-### D. Computer.hdl
-
-This file describes the overall Hack Computer architecture.
-
-It connects the CPU, memory, and input/output components.
-
-### E. Memory.hdl
-
-This file describes the memory component of the Hack Computer.
-
-Memory stores program data and supports interaction with the computer's screen and keyboard.
-
-### F. assembler.py
-
-This Python file implements the assembler.
-
-An assembler translates Hack Assembly Language instructions into their corresponding 16-bit binary machine-code instructions.
-
-### G. symbols.txt
-
-This file contains symbol-related information used in the assembler project.
-
-### H. tests Folder
-
-The tests folder contains files used for checking assembler functionality.
-
-| File | Purpose |
+| File | Description |
 |---|---|
-| `Assembler_Smoke_Test.asm` | Assembly test input |
-| `Assembler_Smoke_Test.hack` | Corresponding Hack machine-code test file |
-| `Invalid_Instruction_Test.asm` | Test input containing invalid instructions |
-| `smoke_symbols.txt` | Symbol-related test data |
+| `Box.asm` | Hack assembly source program for drawing the box. |
+| `Box.hack` | Machine code generated from the assembly program. |
+| `CPU.hdl` | Custom Hack CPU hardware implementation. |
+| `Computer.hdl` | Top-level Hack computer implementation. |
+| `Memory.hdl` | Memory hardware implementation. |
+| `assembler.py` | Python-based assembler for translating Hack assembly into machine code. |
+| `symbols.txt` | Symbol information used by the project. |
 
-## 6. Hack Computer Architecture
+### tests/
 
-The Hack Computer is a 16-bit computer architecture introduced in the NAND2Tetris course.
-
-Important components include:
-
-- **A Register:** Stores an address or a value.
-- **D Register:** Stores data and intermediate computational results.
-- **Memory (M):** Represents the memory location selected by the A register.
-- **CPU:** Executes instructions.
-- **Screen:** Displays graphical output.
-- **Keyboard:** Provides user input.
-
-### Important Memory Addresses
-
-| Memory Address | Description |
+| File | Description |
 |---|---|
-| `16384` | Screen base address |
-| `24576` | Keyboard memory-mapped address |
+| `Assembler_Smoke_Test.asm` | Assembly input for basic assembler testing. |
+| `Assembler_Smoke_Test.hack` | Expected machine code output for the smoke test. |
+| `Invalid_Instruction_Test.asm` | Test input for checking invalid instruction handling. |
+| `smoke_symbols.txt` | Symbol information used for smoke testing. |
 
-### Screen Specifications
+## 6. Hardware Implementation
 
-- Screen resolution: 512 × 256 pixels.
-- Each memory word represents 16 horizontal pixels.
-- Each screen row contains 32 memory words.
+The project includes custom Hack hardware components:
 
-## 7. Working Principle of Box Drawing
+- **CPU:** Executes instructions and controls computer operations.
+- **Memory:** Provides the memory interface required by the computer.
+- **Computer:** Integrates the CPU and memory components into the Hack computer system.
 
-The box-drawing program works through screen memory manipulation.
+These HDL files demonstrate the organization and interaction of the main hardware components.
 
-1. The program reads keyboard input through the keyboard memory-mapped address.
-2. It accesses the screen memory using the screen base address.
-3. It uses memory pointers to identify the locations where pixels must be changed.
-4. Loop counters control the drawing dimensions.
-5. The program writes values into screen memory to draw or erase pixels.
-6. Jump instructions control the repetition and termination of operations.
+## 7. Assembly Program and Machine Code
 
-### Pixel Representation
+The `Box.asm` file contains the assembly language program used for the box-drawing task.
 
-- `M = -1`: Sets all 16 bits of the selected screen word to 1, making the corresponding pixels black.
-- `M = 0`: Sets all 16 bits to 0, making the corresponding pixels white.
+The corresponding `Box.hack` file contains its machine code representation.
 
-The repeated execution of these operations creates the rectangular shape on the screen.
+The program uses the Hack computer's memory-mapped screen to perform the drawing operation according to the personalized dimensions.
 
-## 8. Assembler Working
+## 8. Python-Based Assembler
 
-The assembler converts Hack Assembly Language instructions into binary machine code.
+The project includes a Python-based assembler implemented in `assembler.py`.
 
-The general process involves:
+The assembler translates Hack assembly instructions into 16-bit binary machine instructions.
 
-1. Reading the assembly source file.
-2. Processing symbols and labels.
-3. Translating A-instructions and C-instructions.
-4. Converting instructions into their 16-bit binary representations.
-5. Producing the `.hack` machine-code output file.
+### Two-Pass Assembler
 
-The Python implementation is available in `assembler.py`.
+**Pass 1 – Symbol Table Construction**
+
+- Reads the assembly source.
+- Identifies label declarations.
+- Records label names and their corresponding ROM addresses.
+- Maintains instruction address counting.
+
+**Pass 2 – Machine Code Generation**
+
+- Processes A-instructions and C-instructions.
+- Resolves labels and symbols.
+- Handles variable address allocation.
+- Converts instructions into binary machine code.
+
+### Invalid Instruction Handling
+
+The project also includes an additional assembler feature based on the personalized value K.
+
+Since K mod 3 = 1, invalid instructions report their original source line number to make debugging easier.
 
 ## 9. Testing
 
-The project includes separate test files in the `tests` directory.
+The `tests` directory contains test files to verify assembler functionality.
 
-Testing covers:
-- Assembly input processing.
-- Generation of Hack machine-code output.
-- Symbol-related test data.
-- Handling of invalid assembly instructions.
+The smoke test checks basic assembly translation and symbol handling, while the invalid instruction test checks error detection.
 
-The test files help verify the assembler's behaviour with different types of input.
+These files provide a way to validate the assembler using separate input and expected output files.
 
-## 10. How to Run the Project
+## 10. Concepts Demonstrated
 
-### Step 1: Clone the Repository
+- Digital Computer Architecture
+- Hack CPU Architecture
+- Memory Organization
+- Hardware Description Language (HDL)
+- Hack Assembly Language
+- Hack Machine Language
+- Instruction Set Architecture (ISA)
+- A-instructions and C-instructions
+- Program Counter and Registers
+- Memory-Mapped Screen
+- Two-Pass Assembler
+- Symbol Table Construction
+- ROM and RAM Address Mapping
+- Machine Code Generation
 
-```bash
-git clone https://github.com/Neha-ruthla/NAND_TO_TETRIS-capstone.git
-```
+## 11. Tools and Technologies
 
-### Step 2: Open the Project
+- Python
+- Hack Assembly Language
+- Hack Machine Language
+- Hardware Description Language (HDL)
+- Nand2Tetris Hardware Simulator
+- Nand2Tetris CPU Emulator
+- Visual Studio Code
+- Git and GitHub
 
-Navigate to the project directory and locate the `Nand2Tetris_K10_Project/capstone/` folder.
+## 12. Learning Outcomes
 
-### Step 3: Open the Assembly Program
+Through this capstone project, the implementation demonstrates practical understanding of computer architecture and low-level programming.
 
-Open `Box.asm` using a text editor or Visual Studio Code.
+The key learning outcomes include:
 
-### Step 4: Generate or Load Machine Code
+- Understanding the internal organization of a Hack computer.
+- Learning how CPU and memory components interact.
+- Understanding instruction execution and machine code representation.
+- Implementing hardware components using HDL.
+- Developing a Python-based assembler.
+- Understanding symbol resolution and address allocation.
+- Testing assembler functionality and handling invalid instructions.
+- Exploring how memory-mapped screen operations produce graphical output.
 
-Use the assembler implementation to translate the assembly source into Hack machine code. The corresponding `Box.hack` file is included in the project.
+## 13. Conclusion
 
-### Step 5: Run the Program
+The NAND to Tetris Capstone project demonstrates the connection between hardware architecture and software execution through a practical box-drawing task.
 
-1. Open the NAND2Tetris CPU Emulator.
-2. Load the `Box
+By combining custom Hack hardware components, assembly programming, machine code generation, and Python-based assembler development, the project provides hands-on experience with the fundamental concepts of computer organization and low-level programming.
+
+## 14. Author
+
+**Neha**  
+B.Tech – Computer Science and Engineering (AI & ML)
+
+## 15. Reference
+
+[Nand2Tetris – The Elements of Computing Systems](https://www.nand2tetris.org/)
